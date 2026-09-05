@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: YOUR-GITHUB-USERNAME/dutray-yorkies
+  repo: hornmarc/dutray-yorkies
   branch: main
 
 media_folder: "images/uploads"
@@ -15,7 +15,7 @@ collections:
         name: "puppies"
         fields:
           - label: "Puppies"
-            name: "body"
+            name: "puppies"
             widget: "list"
             fields:
               - { label: "Name", name: "name", widget: "string" }
@@ -35,7 +35,7 @@ collections:
         name: "testimonials"
         fields:
           - label: "Testimonials"
-            name: "body"
+            name: "testimonials"
             widget: "list"
             fields:
               - { label: "Family Name", name: "name", widget: "string" }

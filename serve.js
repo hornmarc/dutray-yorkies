@@ -26,13 +26,20 @@ const MIME_TYPES = {
   '.woff2': 'font/woff2',
   '.txt': 'text/plain',
   '.xml': 'application/xml',
+  '.yml': 'text/yaml',
+  '.yaml': 'text/yaml',
 };
 
 const server = http.createServer((req, res) => {
-  let url = req.url.split('?')[0];
+  let url = decodeURIComponent(req.url.split('?')[0]);
   if (url === '/') url = '/index.html';
 
-  const filePath = path.join(ROOT, url);
+  // If URL ends with / or has no extension, try index.html inside it
+  if (url.endsWith('/')) url += 'index.html';
+  else if (!path.extname(url)) url += '/index.html';
+
+  // Normalize forward slashes to OS path separator
+  const filePath = path.normalize(path.join(ROOT, url));
   const ext = path.extname(filePath);
 
   // Prevent directory traversal
@@ -42,8 +49,11 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  console.log(`  ${req.method} ${req.url} -> ${filePath}`);
+
   fs.readFile(filePath, (err, data) => {
     if (err) {
+      console.log(`  404: ${filePath}`);
       res.writeHead(404, { 'Content-Type': 'text/plain' });
       res.end('404 Not Found');
       return;

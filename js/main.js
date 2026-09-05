@@ -38,7 +38,8 @@ async function loadPuppies() {
   if (!target) return;
   try {
     const res = await fetch('/data/puppies.json');
-    const puppies = await res.json();
+    const data = await res.json();
+    const puppies = data.puppies || data;
     target.innerHTML = puppies.map(puppy => `
       <article class="card puppy-card">
         <img src="${puppy.photo || '/images/uploads/placeholder-puppy.jpg'}" alt="${puppy.name} the Yorkie puppy">
@@ -93,7 +94,8 @@ async function loadTestimonials() {
   if (!target) return;
   try {
     const res = await fetch('/data/testimonials.json');
-    const testimonials = await res.json();
+    const data = await res.json();
+    const testimonials = data.testimonials || data;
     target.innerHTML = testimonials.map(t => `
       <article class="card testimonial-card">
         ${t.photo ? `<img src="${t.photo}" alt="Photo from ${t.name}">` : ''}
