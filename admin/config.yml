@@ -23,7 +23,8 @@ collections:
               - { label: "Birthdate", name: "birthdate", widget: "string", required: false }
               - { label: "Status", name: "status", widget: "select", options: ["Available", "Reserved", "Sold"] }
               - { label: "Description", name: "description", widget: "text" }
-              - { label: "Photo", name: "photo", widget: "image", required: false }
+              - { label: "Main Photo", name: "photo", widget: "image", required: false }
+              - { label: "Second Photo", name: "photo2", widget: "image", required: false, hint: "Optional extra photo of this puppy; shown below the main photo" }
               - { label: "Video URL (YouTube or Facebook)", name: "video", widget: "string", required: false, hint: "Paste a YouTube or Facebook video link" }
               - { label: "Video File (self-hosted mp4)", name: "videoFile", widget: "file", required: false, hint: "Upload a short .mp4 clip" }
 
